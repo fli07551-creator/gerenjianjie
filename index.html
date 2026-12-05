@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人作品集 · AI 应用与智能制造</title>
+<meta name="description" content="AI Agent 搭建、数据看板、制造业数字化、知识库与自动化 —— 个人作品集">
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;
+  --text:#1a1d21;--text-2:#5a6472;--text-3:#8b95a3;
+  --border:#e3e7ec;--accent:#2f6feb;--accent-soft:#e8f0fe;
+  --teal:#0f9b8e;--teal-soft:#e3f5f3;--orange:#e8792b;--orange-soft:#fdf0e6;
+  --purple:#6b5ce7;--purple-soft:#eeecfd;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);
+  --shadow-lg:0 8px 32px rgba(16,24,40,.10);
+  --mono:'SF Mono',Consolas,'Liberation Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.85);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.2px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:700}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:6px 12px;border-radius:8px;font-size:13.5px;color:var(--text-2);transition:.16s}
+.nav-links a:hover{background:var(--surface-2);color:var(--text)}
+@media(max-width:640px){.nav-links{display:none}}
+
+.hero{padding:76px 0 56px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--surface);
+  border:1px solid var(--border);padding:5px 12px;border-radius:100px;
+  font-size:12.5px;color:var(--text-2);box-shadow:var(--shadow);margin-bottom:22px}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:block}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.22;letter-spacing:-1.4px;
+  font-weight:720;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(120deg,var(--accent),var(--purple) 60%,var(--teal));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:16.5px;color:var(--text-2);max-width:660px;margin-bottom:32px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:550;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  cursor:pointer;transition:.18s;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#2560d8}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-top:52px;box-shadow:var(--shadow)}
+.stat{background:var(--surface);padding:22px 20px}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--text-3)}
+
+section{padding:64px 0}
+.sec-head{margin-bottom:34px}
+.sec-head .kicker{font-size:12px;font-weight:650;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sec-head h2{font-size:clamp(23px,3.2vw,30px);letter-spacing:-.7px;font-weight:700;margin-bottom:10px}
+.sec-head p{color:var(--text-2);max-width:640px;font-size:15px}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d3dae3}
+.card .ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:16px;margin-bottom:14px;flex:none;font-weight:650}
+.card h3{font-size:16.5px;font-weight:650;letter-spacing:-.3px;margin-bottom:7px}
+.card .sub{font-size:12px;color:var(--text-3);margin-bottom:12px;font-family:var(--mono);word-break:break-all}
+.card p{font-size:14px;color:var(--text-2);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:6px;background:var(--surface-2);
+  color:var(--text-2);font-family:var(--mono)}
+
+.c-blue .ico{background:var(--accent-soft);color:var(--accent)}
+.c-teal .ico{background:var(--teal-soft);color:var(--teal)}
+.c-orange .ico{background:var(--orange-soft);color:var(--orange)}
+.c-purple .ico{background:var(--purple-soft);color:var(--purple)}
+
+.agent-table{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.agent-row{display:grid;grid-template-columns:225px 1fr 80px;gap:18px;
+  padding:15px 22px;border-bottom:1px solid var(--border);align-items:center;transition:.15s}
+.agent-row:last-child{border-bottom:none}
+.agent-row:hover{background:var(--surface-2)}
+.agent-row .who{display:flex;align-items:center;gap:11px;font-weight:600;font-size:14.5px}
+.agent-row .who em{width:30px;height:30px;border-radius:9px;flex:none;display:flex;
+  align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.agent-row .desc{font-size:13.5px;color:var(--text-2)}
+.agent-row .port{font-family:var(--mono);font-size:12px;color:var(--text-3);text-align:right}
+@media(max-width:760px){
+  .agent-row{grid-template-columns:1fr;gap:6px;padding:16px 18px}
+  .agent-row .port{text-align:left}
+}
+
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--accent),var(--purple),var(--teal));border-radius:2px;opacity:.28}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-28px;top:7px;width:14px;height:14px;
+  border-radius:50%;background:var(--surface);border:2.5px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item .when{font-size:12px;font-family:var(--mono);color:var(--text-3);margin-bottom:4px}
+.tl-item h4{font-size:15.5px;font-weight:650;margin-bottom:6px;letter-spacing:-.2px}
+.tl-item p{font-size:14px;color:var(--text-2)}
+
+.cap-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cap{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:18px;box-shadow:var(--shadow)}
+.cap .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.cap .top b{font-size:14.5px;font-weight:650}
+.cap .top span{font-size:11.5px;font-family:var(--mono);color:var(--text-3)}
+.bar{height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--purple))}
+
+footer{border-top:1px solid var(--border);padding:44px 0 56px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.foot .left p{font-size:13.5px;color:var(--text-3);margin-top:6px}
+.foot .right{display:flex;gap:8px;flex-wrap:wrap}
+.foot .right a{font-size:13px;padding:7px 14px;border:1px solid var(--border);
+  border-radius:8px;background:var(--surface);color:var(--text-2);transition:.16s;box-shadow:var(--shadow)}
+.foot .right a:hover{color:var(--accent);border-color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media print{
+  header{position:static}
+  .card,.agent-table,.cap{box-shadow:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot">P</span><span>个人作品集</span></div>
+    <nav class="nav-links">
+      <a href="#agents">Agent</a>
+      <a href="#platform">平台</a>
+      <a href="#biz">业务</a>
+      <a href="#kb">知识库</a>
+      <a href="#path">经历</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="badge"><i></i>AI 应用 · Agent 工程 · 智能制造数字化</div>
+    <h1>把制造业现场的经验，<br>做成<span>会自己干活的系统</span></h1>
+    <p class="lead">
+      从生产日报、设备维修、品质检验到工艺 SOP，我把车间里每天在发生的事，
+      拆成数据口径、写成代码、接进企业微信——让一线用手机就能问，让管理靠数据说话。
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#agents">看 Agent 矩阵</a>
+      <a class="btn" href="#platform">数据看板与平台</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>企业微信智能机器人</span></div>
+      <div class="stat"><b>8</b><span>业务管理模块</span></div>
+      <div class="stat"><b>750</b><span>工艺工序 / 2168 条 PFMEA</span></div>
+      <div class="stat"><b>7×24</b><span>自动值守与定时推送</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="agents" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">AI Agent Matrix</div>
+    <h2>企业微信机器人矩阵</h2>
+    <p>每个机器人都是一个岗位角色：有明确的职责边界、固定的数据口径、独立的推送通道。全部走企业微信官方长连接，免公网、免回调，开机自启、掉线自愈。</p>
+  </div>
+  <div class="agent-table reveal">
+    <div class="agent-row">
+      <div class="who"><em style="background:#2f6feb">主</em>生产主管</div>
+      <div class="desc">生产日报、效率达成、异常工时、产线 UPPH 对账，每日 21:30 自动推送日报</div>
+      <div class="port">:8788</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#0f9b8e">光</em>ME-光光 · 设备工程师</div>
+      <div class="desc">群内 @ 报修 / 完工，自动抽成结构化事件写入设备台账，微信群消息每日自动入账</div>
+      <div class="port">:8789</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#e8792b">天</em>QE-天天 · 品质工程师</div>
+      <div class="desc">MES 不良明细、FPY、按线不良率、BDP / 功率 / 首件，回答带出处</div>
+      <div class="port">:8790</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#6b5ce7">玉</em>PSI-玉玉 · OQC 出货验货</div>
+      <div class="desc">出货验货日报、批退原因分析，按「日期 × 产线 × 机型」出率</div>
+      <div class="port">:8791</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#0f9b8e">坤</em>PIE-坤坤 · 工艺工程师</div>
+      <div class="desc">SOP / WI 检索、PFMEA 的 S/O/D 与 RPN 查询，六机型 750 工序知识库</div>
+      <div class="port">:8794</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#e8792b">妙</em>IM-妙妙 · 注塑主管</div>
+      <div class="desc">日 / 周 / 月计划、达成率、机台状态、风险与重排，每日 07:50 推日计划</div>
+      <div class="port">:8795</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#2f6feb">萌</em>MD-萌萌 · 模具管理</div>
+      <div class="desc">389 套模具台账、剩余寿命预警（80/90/100 黄橙红）、改模与维修记录</div>
+      <div class="port">:8796</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#0f9b8e">龙</em>IPQC-龙龙 · 制程巡检</div>
+      <div class="desc">IPQC 巡检快照、QRQC 问题追踪，与 QE-天天共用端点按机器人路由</div>
+      <div class="port">:8790</div>
+    </div>
+    <div class="agent-row">
+      <div class="who"><em style="background:#e8792b">K</em>Kaizen · 现场改善</div>
+      <div class="desc">改善提案进度、年化收益（CS/Year）统计，周报 / 月报 / 年度汇总</div>
+      <div class="port">长连接</div>
+    </div>
+  </div>
+</section>
+<section id="platform" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Dashboards &amp; Platforms</div>
+    <h2>数据看板与业务平台</h2>
+    <p>不追求炫技的可视化，只追求「打开就能用」：单文件 HTML 离线可看、手机能开、数据不编不猜。</p>
+  </div>
+  <div class="grid">
+    <div class="card c-blue reveal">
+      <div class="ico">效</div>
+      <h3>生产效率看板</h3>
+      <div class="sub">production-report.py · 单文件 HTML</div>
+      <p>成品 UPPH、效率达成率、异常工时与异常费用折算。达成率分母只算已上报日期的计划，日报未到标「未上报」而非按 0 计算。</p>
+      <div class="tags"><span class="tag">UPPH</span><span class="tag">异常工时</span><span class="tag">对账</span></div>
+    </div>
+    <div class="card c-teal reveal">
+      <div class="ico">产</div>
+      <h3>MES 实时产能</h3>
+      <div class="sub">mes-live-server · :8792</div>
+      <p>当日各 PO 上线台数汇总，按 SN 去重、剔除取消单。45 秒取数、页面 15 秒轮询，无人访问自动降频，快照兜底。</p>
+      <div class="tags"><span class="tag">MES</span><span class="tag">去重</span><span class="tag">降级</span></div>
+    </div>
+    <div class="card c-orange reveal">
+      <div class="ico">物</div>
+      <h3>IoTGC 物联网产能</h3>
+      <div class="sub">mcp.cniot.vip · Streamable HTTP</div>
+      <p>炉头线 N 型计数器接入。累计读数按「相邻两点正向增量之和」算小时产量，整点从 0 起算、跨点不丢数、设备清零不丢数。</p>
+      <div class="tags"><span class="tag">MCP</span><span class="tag">SSE</span><span class="tag">增量算法</span></div>
+    </div>
+    <div class="card c-purple reveal">
+      <div class="ico">移</div>
+      <h3>手机端 PWA</h3>
+      <div class="sub">app-lan-server · :8080</div>
+      <p>厂里宽带被 SNI 拦截，日常走内网口。大屏看板、手机 PWA、实时 API 同源，缓存 10 分钟、回前台 30 分钟阈值省资源。</p>
+      <div class="tags"><span class="tag">PWA</span><span class="tag">离线</span><span class="tag">内网</span></div>
+    </div>
+    <div class="card c-blue reveal">
+      <div class="ico">修</div>
+      <h3>设备管理平台</h3>
+      <div class="sub">设备台账 · 587 行维修记录</div>
+      <p>微信群报修自动抽取入账，规则批量补录 + 模型精抽双轨。宁可少登不瞎猜设备名，id 用内容哈希保证幂等。</p>
+      <div class="tags"><span class="tag">台账</span><span class="tag">幂等</span><span class="tag">抽取</span></div>
+    </div>
+    <div class="card c-teal reveal">
+      <div class="ico">塑</div>
+      <h3>注塑 / 模具平台</h3>
+      <div class="sub">单文件 HTML · 纯 SVG</div>
+      <p>注塑 31 台机台排产（吨位 ≥ 需求、上浮上限 2.5 倍、换模 2h/套）；模具 389 套寿命预警。数据内嵌，离线可开。</p>
+      <div class="tags"><span class="tag">排产</span><span class="tag">SVG</span><span class="tag">离线</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="biz" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Manufacturing Domain</div>
+    <h2>制造业业务经验</h2>
+    <p>八个模块不是八个孤立的项目，而是一套彼此咬合的运营体系——数据从现场来，回到现场去。</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal">
+      <div class="ico" style="background:var(--accent-soft);color:var(--accent)">01</div>
+      <h3>生产管理</h3>
+      <div class="sub">日报 · 效率 · 计划 · 看板</div>
+      <p>分线日报解析、标准 UPPH 口径、异常工时折算。三条定时任务串起日报 / 周报 / 月报，失败不中断。</p>
+      <div class="tags"><span class="tag">UPPH</span><span class="tag">异常工时</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--teal-soft);color:var(--teal)">02</div>
+      <h3>品质管理</h3>
+      <div class="sub">QE · IPQC · OQC</div>
+      <p>MES 不良明细与 FPY、IPQC 巡检快照、QRQC 问题追踪、出货验货批退分析。工位与物料不算率，缺数据如实标。</p>
+      <div class="tags"><span class="tag">FPY</span><span class="tag">QRQC</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--orange-soft);color:var(--orange)">03</div>
+      <h3>工艺管理</h3>
+      <div class="sub">SOP · PFMEA · 工艺台账</div>
+      <p>六机型 750 工序 / 2168 条 PFMEA / 120 份 SOP。回答必带出处：文件名 + 工序编号，PFMEA 带 S/O/D 与 RPN。</p>
+      <div class="tags"><span class="tag">SOP</span><span class="tag">PFMEA</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--purple-soft);color:var(--purple)">04</div>
+      <h3>设备管理</h3>
+      <div class="sub">巡检 · 保养 · 维修</div>
+      <p>报修 → 事件 → 台账全链自动。外部微信群进不去就读本机库；官方不给静默读群，就规则 + 模型双轨抽。</p>
+      <div class="tags"><span class="tag">台账</span><span class="tag">自动入账</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--accent-soft);color:var(--accent)">05</div>
+      <h3>模具管理</h3>
+      <div class="sub">389 套 · 寿命预警</div>
+      <p>塑胶模具归注塑、五金与压铸归五金。剩余寿命与预警按 K/L 重算（台账 M/N 是公式，读不到缓存值）。</p>
+      <div class="tags"><span class="tag">寿命</span><span class="tag">预警</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--teal-soft);color:var(--teal)">06</div>
+      <h3>注塑管理</h3>
+      <div class="sub">排产 · 机台 · OEE</div>
+      <p>1000 台按 ES300 系列整机预排，吨位匹配 + 换模工时 + 两班 22h。450T 以上 23 套需外区，B 区无大吨位机台。</p>
+      <div class="tags"><span class="tag">排产</span><span class="tag">OEE</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--orange-soft);color:var(--orange)">07</div>
+      <h3>计划物控</h3>
+      <div class="sub">金蝶 K3 · 齐套分析</div>
+      <p>金蝶侧只取数不写，Save / Submit / Audit / Delete 一律禁止。齐套 = 在库 + 截止日前在途，时间前置 3 天。</p>
+      <div class="tags"><span class="tag">ERP 只读</span><span class="tag">齐套率</span></div>
+    </div>
+    <div class="card reveal">
+      <div class="ico" style="background:var(--purple-soft);color:var(--purple)">08</div>
+      <h3>Kaizen 现场改善</h3>
+      <div class="sub">提案 · 收益 · 汇总</div>
+      <p>收益口径 = CS/Year 年化合计，未登记计 0。周报对比上一有效周，月报取最近完整月，年度从 WK01 累计。</p>
+      <div class="tags"><span class="tag">CS/Year</span><span class="tag">周报</span></div>
+    </div>
+  </div>
+</section>
+<section id="kb" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Knowledge Base &amp; Automation</div>
+    <h2>知识库与自动化</h2>
+    <p>知识库不是文档堆，是让机器人「答得出、答得准、答得有出处」的前提。</p>
+  </div>
+  <div class="grid">
+    <div class="card c-blue reveal">
+      <div class="ico">库</div>
+      <h3>结构化知识库</h3>
+      <div class="sub">ledger.json · 六机型</div>
+      <p>工艺台账把 SOP / PFMEA / 工序主表结构化成可检索的 JSON。排拉图多是图形读不出文字，工序主表改从工时排位表取。</p>
+      <div class="tags"><span class="tag">JSON</span><span class="tag">检索</span><span class="tag">溯源</span></div>
+    </div>
+    <div class="card c-teal reveal">
+      <div class="ico">连</div>
+      <h3>企业微信长连接</h3>
+      <div class="sub">wss://openws.work.weixin.qq.com</div>
+      <p>官方 aibot SDK，凭证 = BotID + Secret，免公网 IP、免回调 URL。单例保护：同一机器人只允许一条长连接。</p>
+      <div class="tags"><span class="tag">长连接</span><span class="tag">单例</span><span class="tag">自愈</span></div>
+    </div>
+    <div class="card c-orange reveal">
+      <div class="ico">时</div>
+      <h3>定时任务编排</h3>
+      <div class="sub">日报 21:30 / 周报周六 22:00 / 月报 1 日 10:00</div>
+      <p>一条 refresh-all 串起同步 → 效率 → 计划 → MES → 看板 → 分析 → 机器人上下文，单步失败不阻断后续。</p>
+      <div class="tags"><span class="tag">定时</span><span class="tag">流水线</span></div>
+    </div>
+    <div class="card c-purple reveal">
+      <div class="ico">守</div>
+      <h3>进程守护与自愈</h3>
+      <div class="sub">bot_supervisor.py · watchdog</div>
+      <p>端口探活 + 长连接就绪体检，连续 3 次未连上强制重启。supervisor 与 watchdog 互保，各 90 秒冷却。</p>
+      <div class="tags"><span class="tag">探活</span><span class="tag">互保</span></div>
+    </div>
+    <div class="card c-blue reveal">
+      <div class="ico">准</div>
+      <h3>数据口径治理</h3>
+      <div class="sub">缺数据标「未上报」</div>
+      <p>不推算、不编数、空值 ≠ 0。先人工核对两周再谈全自动推送；只按线、按型号发布，不按人排名。</p>
+      <div class="tags"><span class="tag">口径</span><span class="tag">不编数</span></div>
+    </div>
+    <div class="card c-teal reveal">
+      <div class="ico">模</div>
+      <h3>模型路由</h3>
+      <div class="sub">DeepSeek · 本地知识优先</div>
+      <p>固定意图走本地统计 JSON，其余交大模型。推理模型会吃空正文，必须锁 chat 型；知识库改动要重启才生效。</p>
+      <div class="tags"><span class="tag">意图路由</span><span class="tag">DeepSeek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Capabilities</div>
+    <h2>能力分布</h2>
+    <p>技术只是手段，真正的壁垒是「懂业务 + 能把业务翻译成系统」。</p>
+  </div>
+  <div class="cap-grid">
+    <div class="cap reveal"><div class="top"><b>Agent 架构与编排</b><span>95</span></div><div class="bar"><i style="width:95%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>数据口径与建模</b><span>92</span></div><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>Python 数据处理</b><span>90</span></div><div class="bar"><i style="width:90%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>企业微信 / 微信生态</b><span>88</span></div><div class="bar"><i style="width:88%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>前端可视化 HTML / SVG</b><span>85</span></div><div class="bar"><i style="width:85%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>ERP / MES 集成</b><span>82</span></div><div class="bar"><i style="width:82%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>Node.js 服务开发</b><span>78</span></div><div class="bar"><i style="width:78%"></i></div></div>
+    <div class="cap reveal"><div class="top"><b>云服务与部署</b><span>75</span></div><div class="bar"><i style="width:75%"></i></div></div>
+  </div>
+</section>
+
+<section id="path" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Journey</div>
+    <h2>演进路径</h2>
+    <p>从「做报表」到「做系统」，再到「做会自己跑的系统」。</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="when">阶段一 · 数据地基</div>
+      <h4>把散在各处的 Excel 变成统一口径</h4>
+      <p>生产日报、打卡、花名册、标准 UPPH、异常工时——先把「一个数字到底怎么算」定死，写进脚本顶部。口径不稳，后面全是沙上建塔。</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="when">阶段二 · 可视化</div>
+      <h4>单文件 HTML 看板，离线可开、手机可看</h4>
+      <p>数据内嵌、纯 SVG、无依赖。车间电脑不联网也能开，管理群直接转发。看板不是装饰，是每天要用的工具。</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="when">阶段三 · 机器人</div>
+      <h4>每个岗位配一个企业微信机器人</h4>
+      <p>生产主管、设备工程师、QE、PIE、注塑主管、模具、Kaizen……一线在群里 @ 就能问，机器人答完还带出处。长连接免公网，开机自启。</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="when">阶段四 · 自治</div>
+      <h4>定时任务 + 守护 + 自愈，系统自己跑</h4>
+      <p>日报周报月报自动推、掉线自动拉、数据自动同步。人只负责定口径和抽查，不再做搬运工。</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="when">阶段五 · 现在</div>
+      <h4>从「工具」走向「可复用的方法论」</h4>
+      <p>把口径治理、知识库结构、Agent 编排、守护自愈沉淀成能复用到新模块、新工厂的套路——这才是能带走的东西。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="left">
+      <strong>你的名字</strong>
+      <p>AI 应用工程师 · Agent 搭建 · 智能制造数字化</p>
+    </div>
+    <div class="right">
+      <a href="mailto:your@email.com">邮箱</a>
+      <a href="https://github.com/yourname">GitHub</a>
+      <a href="#">微信</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+  // 兜底：即使不滚动（如打印、截图、无障碍工具），内容也要可见
+  setTimeout(function(){
+    els.forEach(function(e){e.classList.add('in')});
+  },1200);
+})();
+</script>
+</body>
+</html>
