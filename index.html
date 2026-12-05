@@ -125,6 +125,25 @@ section{padding:64px 0}
 .bar{height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--purple))}
 
+.career-list{display:grid;gap:14px}
+.job{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow)}
+.job .jh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:3px}
+.job .jh b{font-size:16px;font-weight:650;letter-spacing:-.2px}
+.job .jh span{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+.job .role{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.job ul{margin:0;padding-left:18px}
+.job li{font-size:13.5px;color:var(--text-2);margin-bottom:4px}
+.job li::marker{color:var(--text-3)}
+.job .proof{margin-top:12px;padding:10px 13px;background:var(--surface-2);border-radius:9px;
+  font-size:13px;color:var(--text-2);line-height:1.75}
+.job .proof b{color:var(--teal);font-weight:650}
+.edu{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 22px;box-shadow:var(--shadow);font-size:13.5px;color:var(--text-2)}
+.edu b{color:var(--text);font-weight:650}
+.edu span{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-left:8px}
+@media(max-width:640px){.job{padding:18px}.job li{font-size:13px}}
+
 footer{border-top:1px solid var(--border);padding:44px 0 56px;margin-top:20px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
 .foot .left p{font-size:13.5px;color:var(--text-3);margin-top:6px}
@@ -148,6 +167,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 56px;margin-top:20px}
   <div class="wrap nav">
     <div class="brand"><span class="dot">P</span><span>个人作品集</span></div>
     <nav class="nav-links">
+      <a href="#career">履历</a>
       <a href="#agents">Agent</a>
       <a href="#platform">平台</a>
       <a href="#biz">业务</a>
@@ -159,24 +179,76 @@ footer{border-top:1px solid var(--border);padding:44px 0 56px;margin-top:20px}
 
 <div class="wrap">
   <div class="hero">
-    <div class="badge"><i></i>AI 应用 · Agent 工程 · 智能制造数字化</div>
+    <div class="badge"><i></i>12 年制造业工程 · AI Agent · 智能制造数字化</div>
     <h1>把制造业现场的经验，<br>做成<span>会自己干活的系统</span></h1>
     <p class="lead">
-      从生产日报、设备维修、品质检验到工艺 SOP，我把车间里每天在发生的事，
-      拆成数据口径、写成代码、接进企业微信——让一线用手机就能问，让管理靠数据说话。
+      我是李飞，12 年小家电行业 PE / IE 与工程管理背景，做过工程经理、事业部部长，也主导过泰国工厂从 0 到 1 转产。
+      从生产日报、设备维修、品质检验到工艺 SOP，我把车间里每天在发生的事，拆成数据口径、写成代码、接进企业微信——让一线用手机就能问，让管理靠数据说话。
     </p>
     <div class="hero-cta">
       <a class="btn primary" href="#agents">看 Agent 矩阵</a>
       <a class="btn" href="#platform">数据看板与平台</a>
     </div>
     <div class="stats">
+      <div class="stat"><b>12 年</b><span>小家电行业工程经验</span></div>
+      <div class="stat"><b>4 段</b><span>完整任职 · 工程经理 / 事业部长</span></div>
+      <div class="stat"><b>6+</b><span>工厂 / 车间 0→1 项目</span></div>
       <div class="stat"><b>8+</b><span>企业微信智能机器人</span></div>
-      <div class="stat"><b>8</b><span>业务管理模块</span></div>
       <div class="stat"><b>750</b><span>工艺工序 / 2168 条 PFMEA</span></div>
-      <div class="stat"><b>7×24</b><span>自动值守与定时推送</span></div>
     </div>
   </div>
 </div>
+
+<section id="career" class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">Career</div>
+    <h2>职业履历</h2>
+    <p>12 年小家电行业，从 IE 工程师到工程经理、事业部部长；覆盖 PE / IE / NPI / QE / 设备 / 模具与供应链，主导多个工厂与车间从 0 到 1 建设，含泰国海外转产。服务客户包括飞利浦、SEB、美的、海尔、九阳、Conair、晨北等。</p>
+  </div>
+  <div class="career-list">
+    <div class="job reveal">
+      <div class="jh"><b>浙江天喜厨电股份有限公司</b><span>2021.06 — 至今</span></div>
+      <div class="role">家电事业部（微波事业部） · 工程经理</div>
+      <ul>
+        <li>统筹 NPI、IE、PE、QE、SQE、实验室、文控 ERP、设备夹具八个模块，按年度经营指标分解任务并推动落地。</li>
+        <li>分解年度降本目标，指导 NPI / PE 做产品平台降本、IE 做工艺与精益降本。</li>
+        <li>主导新品结构评审、可制造性评审、模具评审，建立新品质量管理 PDCA 与 Lessons Learned 闭环。</li>
+        <li>对量产重大异常做技术指导，保障新品释放资料、工程变更流程与 BOM 完整性。</li>
+      </ul>
+      <div class="proof"><b>关键项目：</b>压力锅产能提升（380 → 800 PCS/10H，人员 -10%，FPY 70% → 95%）；泰国转产一期工厂；SN 微波空炸 0→1（2026.05 量产，日产能 1200 PCS）；玻璃空炸车间规划；泰国二期工厂建设；咖啡机生产车间；FDA 食品级注塑车间。</div>
+    </div>
+    <div class="job reveal">
+      <div class="jh"><b>宁波奥田电器有限公司</b><span>2018.06 — 2020.12</span></div>
+      <div class="role">PIE 经理</div>
+      <ul>
+        <li>标准工时、产能核定与计件单价推行；线平衡、工序优化、5S 与目视化现场改善。</li>
+        <li>工装夹具设计制作、简单自动化与气动化引进，设备与流水线布局优化。</li>
+        <li>新产品导入与试产跟进、工艺文件制作，IE 人才与作业岗位培训。</li>
+      </ul>
+      <div class="proof"><b>关键项目：</b>直流手持风扇及消毒棒车间规划——按精益思维完成物流、仓储、车间整体规划并顺利量产。</div>
+    </div>
+    <div class="job reveal">
+      <div class="jh"><b>中国浪木电器有限公司</b><span>2016.05 — 2018.05</span></div>
+      <div class="role">饮水机事业部（曾兼任洗衣机事业部部长） · 事业部长</div>
+      <ul>
+        <li>统筹事业部技术、工艺、生产、设备、品质与研发，协调跨部门运作。</li>
+        <li>管控生产质量体系、采购与库存成本，建立事业部绩效评价系统。</li>
+        <li>统筹新产品设计、评估与量产，确保按期交货并制定长短期目标。</li>
+      </ul>
+      <div class="proof"><b>关键项目：</b>饮水机新车间改造——导入气密自动化检漏，240 米回型线改为 68 米装配线，人员 -20%、产能 +30%、场地节省 3/4。</div>
+    </div>
+    <div class="job reveal">
+      <div class="jh"><b>卓力电器</b><span>2013.12 — 2016.04</span></div>
+      <div class="role">煎烤器事业部 · IE 工程师</div>
+      <ul>
+        <li>标准工时与产能核定、计件单价推行；线平衡、工序优化与现场改善。</li>
+        <li>编写 SOP、检验规程与检验标准；工装夹具设计制作与自动化引进。</li>
+        <li>旧产品改进、新产品导入试产跟进与工艺文件制作。</li>
+      </ul>
+    </div>
+    <div class="edu reveal"><b>湖北理工学院</b> · 本科 · 机电一体化<span>2011.06 — 2015.06</span></div>
+  </div>
+</section>
 
 <section id="agents" class="wrap">
   <div class="sec-head reveal">
@@ -457,11 +529,11 @@ footer{border-top:1px solid var(--border);padding:44px 0 56px;margin-top:20px}
 <footer>
   <div class="wrap foot">
     <div class="left">
-      <strong>你的名字</strong>
-      <p>AI 应用工程师 · Agent 搭建 · 智能制造数字化</p>
+      <strong>李飞</strong>
+      <p>12 年小家电工程 · 工程经理 / 事业部部长 · 智能制造数字化</p>
     </div>
     <div class="right">
-      <a href="mailto:your@email.com">邮箱</a>
+      <a href="mailto:fenfei0117@163.com">fenfei0117@163.com</a>
       <a href="https://github.com/yourname">GitHub</a>
       <a href="#">微信</a>
     </div>
